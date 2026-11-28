@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import App from '../App';
 import appStyles from '../App.css';
 
-export async function mount(container) {
+export async function mount(container, { eventBus } = {}) {
   const target = document.createElement('div');
   const shadow = target.attachShadow({ mode: 'open' });
   const style = document.createElement('style');
@@ -17,7 +17,7 @@ export async function mount(container) {
   container.append(target);
   const root = createRoot(surface);
   try {
-    root.render(<App />);
+    root.render(<App eventBus={eventBus} />);
   } catch (error) {
     root.unmount();
     target.remove();

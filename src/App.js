@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import './App.css';
 
 const API_BASE_URL = process.env.REACT_APP_TODO_API_URL || 'http://localhost:7000';
+const GOALS_API_URL = process.env.REACT_APP_GOALS_API_URL || 'http://localhost:7001';
 
 const emptyForm = { name: '', date: '', description: '' };
 
@@ -145,7 +146,7 @@ function TodoCard({ todo, onUpdate, onDelete }) {
     );
 }
 
-function App() {
+function App({ eventBus }) {
     const [todos, setTodos] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [errorMessage, setErrorMessage] = useState('');
@@ -184,6 +185,28 @@ function App() {
         });
         setErrorMessage('');
         setTodos((prev) => [created, ...prev]);
+
+        try {
+            const response = await fetch(`${GOALS_API_URL}/goals`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    title: created.name,
+                    description: created.description,
+                    achieved: 0,
+                    endDate: created.date,
+                }),
+            });
+            if (!response.ok) {
+                throw new Error(`Goals API returned HTTP ${response.status}`);
+            }
+        } catch (error) {
+            console.error('Could not create a goal for the to-do:', error);
+            setErrorMessage('To-do created, but its goal could not be created.');
+            return;
+        }
+
+        eventBus?.emit('goals:changed');
     };
 
     const updateTodo = async (id, values) => {

@@ -27,6 +27,16 @@ URL (default `http://localhost:7000`). For PowerShell:
 `$env:REACT_APP_TODO_API_URL = 'https://example.com'; npm run build:federation`.
 The federation configuration reads process environment, not CRA's `.env` loader.
 
+When a to-do is created, the app also creates a goal with the same name,
+description and date, and 0% progress. It then notifies the host's event bus so
+the mounted goals app refreshes. If goal creation fails, the saved to-do remains
+and an error is shown; creating a goal is a separate API request. This also
+creates goals in standalone mode, without a host event bus.
+
+The goals API defaults to `http://localhost:7001`. Set
+`REACT_APP_GOALS_API_URL` at build time to match the goals app's
+`VITE_GOALS_API_URL`. Both the to-do and goals APIs must be running.
+
 ## Available Scripts
 
 In the project directory, you can run:

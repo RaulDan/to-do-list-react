@@ -23,6 +23,7 @@ module.exports = {
   plugins: [
     new webpack.DefinePlugin({
       'process.env.REACT_APP_TODO_API_URL': JSON.stringify(process.env.REACT_APP_TODO_API_URL || 'http://localhost:7000'),
+      'process.env.REACT_APP_GOALS_API_URL': JSON.stringify(process.env.REACT_APP_GOALS_API_URL || 'http://localhost:7001'),
     }),
     new ModuleFederationPlugin({
       name: 'todo_list',
