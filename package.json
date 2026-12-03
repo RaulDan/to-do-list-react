@@ -23,7 +23,7 @@
     "concurrently": "^9.2.1"
   },
   "scripts": {
-    "start": "react-scripts start",
+    "start": "set PORT=3002&&react-scripts start",
     "start:mock-server": "node static-mock-server/server.js",
     "start-all-react": "concurrently \"npm run serve:federation\" \"npm run start:mock-server\"",
     "build": "react-scripts build",
